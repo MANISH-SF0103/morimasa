@@ -170,6 +170,7 @@ export default function ProductActions({
                         name={`options[${option.id}]`}
                         data-testid="product-options"
                         disabled={!!disabled || isAdding}
+                        variants={product.variants}
                       />
                     </div>
                   )
@@ -200,7 +201,7 @@ export default function ProductActions({
               !isValidVariant
             }
             variant="primary"
-            className="w-full h-10"
+            className="w-full h-12"
             isLoading={isAdding}
             data-testid="add-product-button"
           >

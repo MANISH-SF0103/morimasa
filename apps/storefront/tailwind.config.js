@@ -20,6 +20,20 @@ module.exports = {
         padding: "padding-top padding-right padding-bottom padding-left",
       },
       colors: {
+        // Morimasa brand palette
+        brand: {
+          ivory: "#FAF6F1",
+          cream: "#F4ECE4",
+          blush: "#EFD9D2",
+          rose: "#B5707D",
+          "rose-deep": "#8E4A59",
+          plum: "#4B1D3F",
+          "plum-hover": "#5E2950",
+          ink: "#2A2126",
+          muted: "#6E6168",
+          gold: "#B08D57",
+          line: "#E7DCD3",
+        },
         grey: {
           0: "#FFFFFF",
           5: "#F9FAFB",
@@ -57,9 +71,19 @@ module.exports = {
       fontSize: {
         "3xl": "2rem",
       },
+      letterSpacing: {
+        brand: "0.28em",
+      },
       fontFamily: {
+        display: [
+          "var(--font-display)",
+          "Cormorant Garamond",
+          "Georgia",
+          "serif",
+        ],
         sans: [
-          "Inter",
+          "var(--font-sans)",
+          "DM Sans",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",

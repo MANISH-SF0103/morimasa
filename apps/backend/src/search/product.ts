@@ -6,7 +6,11 @@ import {
   search,
 } from "@medusajs/framework/utils";
 
-import { ProductOptionRow, toOptionValues } from "./helpers/option-values";
+import {
+  ProductOptionRow,
+  toOptionValues,
+  VariantOptionRow,
+} from "./helpers/option-values";
 import { loadPricing, priceFields, toProductPricing } from "./helpers/pricing";
 import { resolveProductIds } from "./helpers/resolve-product-ids";
 
@@ -23,6 +27,7 @@ const PRODUCT_GRAPH_FIELDS = [
   "tags.value",
   "options.title",
   "options.values.value",
+  "variants.options.value",
 ];
 
 type ProductRow = {
@@ -38,6 +43,7 @@ type ProductRow = {
   categories?: ({ name?: string | null } | null)[] | null;
   tags?: ({ value?: string | null } | null)[] | null;
   options?: ProductOptionRow[] | null;
+  variants?: VariantOptionRow[] | null;
 };
 
 const productFields = search.define({
@@ -92,7 +98,7 @@ function toDocument(
     created_at: product.created_at ?? null,
     category,
     labels,
-    option_values: toOptionValues(product.options),
+    option_values: toOptionValues(product.options, product.variants),
     ...toProductPricing(pricing),
   };
 }

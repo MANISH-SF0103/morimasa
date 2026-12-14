@@ -187,6 +187,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                                 title={option.title ?? ""}
                                 name={`mobile-options[${option.id}]`}
                                 disabled={optionsDisabled}
+                                variants={product.variants}
                               />
                             </div>
                           )

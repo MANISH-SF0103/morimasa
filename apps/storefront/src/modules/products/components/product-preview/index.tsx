@@ -1,4 +1,3 @@
-import { Text } from "@modules/common/components/ui"
 import { getProductPrice } from "@lib/util/get-product-price"
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -14,34 +13,44 @@ export default async function ProductPreview({
   isFeatured?: boolean
   region: HttpTypes.StoreRegion
 }) {
-  // const pricedProduct = await listProducts({
-  //   regionId: region.id,
-  //   queryParams: { id: [product.id!] },
-  // }).then(({ response }) => response.products[0])
-
-  // if (!pricedProduct) {
-  //   return null
-  // }
-
   const { cheapestPrice } = getProductPrice({
     product,
   })
 
+  const discount =
+    cheapestPrice?.price_type === "sale"
+      ? Number(cheapestPrice.percentage_diff)
+      : 0
+
   return (
-    <LocalizedClientLink href={`/products/${product.handle}`} className="group">
+    <LocalizedClientLink
+      href={`/products/${product.handle}`}
+      className="group block"
+    >
       <div data-testid="product-wrapper">
-        <Thumbnail
-          thumbnail={product.thumbnail}
-          images={product.images}
-          alt={product.title}
-          size="full"
-          isFeatured={isFeatured}
-        />
-        <div className="flex txt-compact-medium mt-4 justify-between">
-          <Text className="text-ui-fg-subtle" data-testid="product-title">
+        <div className="relative">
+          <Thumbnail
+            thumbnail={product.thumbnail}
+            images={product.images}
+            alt={product.title}
+            size="full"
+            isFeatured={isFeatured}
+            hoverSwap
+          />
+          {discount > 0 && (
+            <span className="absolute top-3 left-3 bg-brand-plum text-white text-[10px] uppercase tracking-[0.16em] px-2.5 py-1">
+              {discount}% off
+            </span>
+          )}
+        </div>
+        <div className="mt-3 small:mt-4 flex flex-col gap-1">
+          <p
+            className="text-[13px] small:text-sm text-brand-ink leading-snug line-clamp-2"
+            data-testid="product-title"
+          >
             {product.title}
-          </Text>
-          <div className="flex items-center gap-x-2">
+          </p>
+          <div className="flex items-baseline gap-x-2 text-sm">
             {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
           </div>
         </div>
