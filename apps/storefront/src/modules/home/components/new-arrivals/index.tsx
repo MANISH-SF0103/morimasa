@@ -29,7 +29,7 @@ export default async function NewArrivals({
         <div className="flex flex-col small:flex-row small:items-end justify-between gap-4 mb-10 small:mb-14 text-center small:text-left">
           <div>
             <p className="eyebrow mb-3">Just Landed</p>
-            <h2 className="section-title">New Arrivals</h2>
+            <h2 className="section-title">Latest Collection</h2>
           </div>
           <LocalizedClientLink
             href="/store"

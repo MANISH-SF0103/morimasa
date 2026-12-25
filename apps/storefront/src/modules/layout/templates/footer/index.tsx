@@ -1,5 +1,6 @@
 import { BRAND } from "@lib/brand"
 import { listCategories } from "@lib/data/categories"
+import { Cash } from "@medusajs/icons"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 const helpLinks = [
@@ -16,7 +17,15 @@ const policyLinks = [
   { name: "Shipping policy", href: "/shipping" },
 ]
 
-const paymentMethods = ["UPI", "PhonePe", "Visa", "Mastercard", "RuPay", "COD"]
+// Logos in public/images/payments (from Wikimedia Commons). Show only the
+// methods the live payment providers actually support.
+const paymentMethods = [
+  { name: "UPI", logo: "/images/payments/upi.svg" },
+  { name: "PhonePe", logo: "/images/payments/phonepe.svg" },
+  { name: "Visa", logo: "/images/payments/visa.svg" },
+  { name: "Mastercard", logo: "/images/payments/mastercard.svg" },
+  { name: "RuPay", logo: "/images/payments/rupay.svg" },
+]
 
 export default async function Footer() {
   const productCategories = await listCategories({
@@ -129,12 +138,26 @@ export default async function Footer() {
             <ul className="flex flex-wrap small:justify-end gap-2">
               {paymentMethods.map((m) => (
                 <li
-                  key={m}
-                  className="px-2.5 py-1 border border-brand-line bg-brand-ivory text-[11px] text-brand-ink"
+                  key={m.name}
+                  className="flex items-center justify-center w-[4.75rem] h-11 px-1.5 border border-brand-line bg-white"
                 >
-                  {m}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={m.logo}
+                    alt={m.name}
+                    title={m.name}
+                    loading="lazy"
+                    className="max-h-7 max-w-full object-contain"
+                  />
                 </li>
               ))}
+              <li
+                title="Cash on Delivery"
+                className="flex items-center justify-center gap-1 w-[4.75rem] h-11 px-1.5 border border-brand-line bg-white text-[11px] font-medium text-brand-ink"
+              >
+                <Cash className="text-brand-plum" />
+                COD
+              </li>
             </ul>
           </div>
         </div>

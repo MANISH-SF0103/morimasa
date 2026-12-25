@@ -1,9 +1,9 @@
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 const pillars = [
-  { title: "Breathable Fabrics", text: "Cotton, mul, rayon and linen blends chosen for Indian weather." },
-  { title: "Thoughtful Fits", text: "Sizes XS to 3XL with detailed measurements on every piece." },
-  { title: "Made in India", text: "Crafted with small workshops and artisans we know by name." },
+  { title: "Premium Quality", text: "Fabrics and finishes chosen to look good and last, at honest prices." },
+  { title: "Every Size", text: "Sizes XS to 3XL, with detailed measurements on every piece." },
+  { title: "Women-led", text: "Every purchase supports women-led skill development." },
 ]
 
 export default function BrandStory() {
@@ -15,14 +15,14 @@ export default function BrandStory() {
             Our Story
           </p>
           <h2 className="font-display text-3xl small:text-5xl leading-tight font-medium">
-            Clothes that feel like
-            <em className="font-normal text-brand-blush"> you</em>, only more
-            so.
+            Dressing women,
+            <em className="font-normal text-brand-blush"> empowering lives</em>
+            .
           </h2>
           <p className="mt-6 text-white/75 leading-relaxed max-w-lg">
-            Morimasa began with a simple idea: everyday and occasion wear should
-            be beautiful, comfortable and honestly priced. Every collection is
-            designed in small batches so it stays special.
+            Morimasa makes trendy, premium quality women&apos;s wear for every
+            body and every occasion. Behind each piece are women building their
+            skills and livelihoods, and every order you place helps them grow.
           </p>
           <LocalizedClientLink
             href="/store"

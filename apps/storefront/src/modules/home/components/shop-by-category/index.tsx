@@ -1,4 +1,6 @@
 import { listCategories } from "@lib/data/categories"
+import { listProducts } from "@lib/data/products"
+import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Image from "next/image"
 
@@ -12,16 +14,39 @@ const tones = [
   "from-[#E7E0D8] to-[#C8B8A8]",
 ]
 
-export default async function ShopByCategory() {
+export default async function ShopByCategory({
+  region,
+}: {
+  region: HttpTypes.StoreRegion
+}) {
   const categories = await listCategories({
-    fields: "id,name,handle,parent_category_id,products.thumbnail",
+    fields: "id,name,handle,parent_category_id",
   }).catch(() => [])
 
-  const topLevel = (categories ?? []).filter((c) => !c.parent_category_id)
+  const topLevel = (categories ?? [])
+    .filter((c) => !c.parent_category_id)
+    .slice(0, 6)
 
   if (!topLevel.length) {
     return null
   }
+
+  // The store API does not return products with categories, so take the
+  // tile photo from the category's first product.
+  const images = await Promise.all(
+    topLevel.map((c) =>
+      listProducts({
+        regionId: region.id,
+        queryParams: {
+          category_id: [c.id],
+          limit: 1,
+          fields: "thumbnail",
+        },
+      })
+        .then(({ response }) => response.products[0]?.thumbnail ?? null)
+        .catch(() => null)
+    )
+  )
 
   return (
     <section className="content-container py-16 small:py-24">
@@ -31,8 +56,8 @@ export default async function ShopByCategory() {
       </div>
 
       <ul className="-mx-6 px-6 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-6 no-scrollbar xsmall:mx-0 xsmall:px-0 xsmall:grid xsmall:grid-cols-3 small:grid-cols-6 xsmall:gap-x-6 xsmall:gap-y-10 xsmall:overflow-visible">
-        {topLevel.slice(0, 6).map((c, i) => {
-          const image = c.products?.find((p) => p.thumbnail)?.thumbnail
+        {topLevel.map((c, i) => {
+          const image = images[i]
 
           return (
             <li key={c.id} className="shrink-0 w-[42%] xsmall:w-auto snap-start">

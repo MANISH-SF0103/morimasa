@@ -2,11 +2,15 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import Image from "next/image"
 
 /**
- * Campaign photo for the hero. Put the file in apps/storefront/public/images/
- * and set its path here, e.g. "/images/hero.jpg" (portrait, ~1200x1500).
- * Until then the arch shows a brand illustration.
+ * Campaign photo for the hero (portrait, ~1200x1500). Set to null to show the
+ * brand illustration instead.
+ *
+ * TODO before launch: replace this dev-only Unsplash photo with Morimasa's own
+ * campaign photo, e.g. put it in apps/storefront/public/images/hero.jpg and
+ * set "/images/hero.jpg".
  */
-const HERO_IMAGE: string | null = null
+const HERO_IMAGE: string | null =
+  "https://images.unsplash.com/photo-1767955694884-d4bf352c23c2?w=1200&h=1500&fit=crop&crop=top&q=80&fm=jpg"
 
 const Hero = () => {
   return (
@@ -24,25 +28,27 @@ const Hero = () => {
       <div className="content-container relative grid small:grid-cols-2 items-center gap-10 small:gap-16 py-12 small:py-20">
         {/* Copy */}
         <div className="order-2 small:order-1 text-center small:text-left">
-          <p className="eyebrow mb-5">The Winter Festive Edit</p>
+          <p className="eyebrow mb-5">Premium women&apos;s wear, all sizes</p>
           <h1 className="font-display text-[2.75rem] leading-[1.05] small:text-[4.5rem] text-brand-ink font-medium">
-            Grace in every
+            Dressing Women,
             <br />
-            <em className="text-brand-rose-deep font-normal">thread</em>
+            <em className="text-brand-rose-deep font-normal">
+              Empowering Lives
+            </em>
           </h1>
           <p className="mt-6 max-w-md mx-auto small:mx-0 text-brand-muted text-base leading-relaxed">
-            Handpicked kurtis, dresses and co-ord sets in fabrics that breathe,
-            cut for the way you live. Thoughtfully made in India.
+            Trendy, premium quality women&apos;s wear in every size. Every
+            purchase supports women-led skill development.
           </p>
           <div className="mt-9 flex flex-col xsmall:flex-row gap-3 justify-center small:justify-start">
             <LocalizedClientLink href="/store" className="btn-primary">
-              Shop New Arrivals
+              Shop The Collection
             </LocalizedClientLink>
             <LocalizedClientLink
               href="/categories/ethnic"
               className="btn-outline"
             >
-              Festive Collection
+              Festive Edit
             </LocalizedClientLink>
           </div>
         </div>
@@ -58,7 +64,7 @@ const Hero = () => {
               {HERO_IMAGE ? (
                 <Image
                   src={HERO_IMAGE}
-                  alt="Morimasa festive collection"
+                  alt="Woman in a marigold embroidered lehenga from the Morimasa festive edit"
                   fill
                   priority
                   sizes="(max-width: 1024px) 80vw, 460px"
@@ -70,10 +76,10 @@ const Hero = () => {
             </div>
             <div className="absolute -bottom-5 -left-4 small:-left-10 bg-brand-ivory px-5 py-3 shadow-[0_10px_30px_-12px_rgba(75,29,63,0.35)]">
               <p className="font-display text-xl text-brand-plum leading-none">
-                New Season
+                Festive Sale
               </p>
               <p className="text-[10px] uppercase tracking-[0.2em] text-brand-muted mt-1">
-                Up to 30% off
+                Up to 40% off
               </p>
             </div>
           </div>
