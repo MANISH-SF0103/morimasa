@@ -5,11 +5,11 @@ Last updated: 2026-12-25
 ## Done so far
 
 - Project plan: `docs/PROJECT_PLAN.md` (India, PhonePe, Shiprocket, launch 31 Dec 2026).
-- Setup (commit `de0ccfc`): Medusa v2 backend (`apps/backend`) + Next.js 16 storefront (`apps/storefront`) in one npm/Turborepo monorepo.
+- Setup (commit `d110947`): Medusa v2 backend (`apps/backend`) + Next.js 16 storefront (`apps/storefront`) in one npm/Turborepo monorepo.
   - Local Postgres database `morimasa`; no Redis (in-memory fallback).
   - India seed: INR region, prices include GST (5% default), "Standard Delivery" at Rs 79, free at Rs 999 and above, 6 categories, sizes XS to 3XL.
   - Admin login: `admin@morimasa.in` (change the temporary password).
-- Design (commit `de3252f`): Morimasa brand theme (ivory/plum/rose, Cormorant Garamond + DM Sans), new header, side menu, footer, home sections, product cards, product page, size ordering, INR search index.
+- Design (commit `be99916`): Morimasa brand theme (ivory/plum/rose, Cormorant Garamond + DM Sans), new header, side menu, footer, home sections, product cards, product page, size ordering, INR search index.
   - (The 8 image-less sample products were replaced on 2026-12-25, see below.)
 - 2026-12-20: ran the app locally (store and admin both load); first admin login. The admin password is not stored in the repo; change it in the admin if not done yet. Decided to postpone the PhonePe integration.
 - 2026-12-25: home page, test catalogue and footer logos.
